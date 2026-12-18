@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>HydroAI · Sentinel-2 Water Segmentation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1218'/%3E%3Cpath d='M5 20c3-4 6-5 11-2s7 2 11-3' stroke='%232dd4bf' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='10' r='2.5' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lite.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="19" height="19" fill="none">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M6 20c3-4 6-5 10-2s7 2 10-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">HydroAI · Поиск воды Sentinel-2</div>
+          <div class="brand-sub">Random Forest (120 деревьев, 6 каналов L2A, SWIR + ГИС)</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="status-pill" id="runtimeModePill">Инициализация...</span>
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-pressed="false">Тёмная тема</button>
+        <a class="github-link" href="https://github.com/1GOGA/hydroai-water-sentinel2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="app-head">
+      <div>
+        <h1>Интерактивное выделение воды на спутниковых снимках</h1>
+        <p>Обучено на Ростове-на-Дону (EPSG:32637). Порог вероятности, SWIR-фильтр и ГИС-очистка пересчитываются в реальном времени.</p>
+      </div>
+    </div>
+
+    <div class="examples-bar">
+      <div class="examples-group" id="citySampleBtns" role="group" aria-label="Примеры других городов">
+        <span class="examples-lbl">Другие города:</span>
+        <button type="button" class="chip-btn" data-sample="krasnodar" aria-pressed="true">Краснодар · р. Кубань</button>
+        <button type="button" class="chip-btn" data-sample="volgograd" aria-pressed="false">Волгоград · р. Волга</button>
+        <button type="button" class="chip-btn" data-sample="azov" aria-pressed="false">Азов · дельта Дона</button>
+      </div>
+      <div class="examples-group" id="cropPresetBtns" role="group" aria-label="Участки Ростова-на-Дону">
+        <span class="examples-lbl">Ростов-на-Дону:</span>
+        <button type="button" class="chip-btn" data-preset="rostov_zone4" data-cx="960" data-cy="150" aria-pressed="false">Промзона (Zone_4)</button>
+        <button type="button" class="chip-btn" data-preset="rostov_zone2" data-cx="800" data-cy="823" aria-pressed="false">Гребной канал (Zone_2)</button>
+        <button type="button" class="chip-btn" data-preset="rostov_zone3" data-cx="160" data-cy="160" aria-pressed="false">Северное вдхр. (Zone_3)</button>
+      </div>
+    </div>
+
+    <section class="workspace-grid" aria-label="Входной снимок и результат сегментации">
+      <aside class="input-panel">
+        <label class="drop-zone" id="dropZone" for="uploadInput">
+          <span class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 10V2M4.5 5.5L8 2l3.5 3.5"/>
+              <path d="M2.5 10.5v2.2A1.3 1.3 0 0 0 3.8 14h8.4a1.3 1.3 0 0 0 1.3-1.3v-2.2"/>
+            </svg>
+          </span>
+          <span class="drop-copy">
+            <span class="drop-main">Перетащите .tif или выберите файл</span>
+            <span class="drop-sub" id="uploadFileName">6-канальный GeoTIFF Sentinel-2 (или .png/.jpg)</span>
+          </span>
+        </label>
+        <input type="file" id="uploadInput" class="sr-only" accept=".tif,.tiff,.npz,.png,.jpg,.jpeg">
+
+        <div class="preview-head">
+          <h2>Входной снимок</h2>
+          <button type="button" class="btn-ghost" id="resetRostovBtn" hidden>К карте Ростова</button>
+          <div class="size-chips" id="cropSizeBtns" role="group" aria-label="Размер кадра" hidden>
+            <button type="button" class="chip-btn" data-csize="256" aria-pressed="true">256 пкс</button>
+            <button type="button" class="chip-btn" data-csize="384" aria-pressed="false">384 пкс</button>
+          </div>
+        </div>
+
+        <div class="crop-picker" id="cropMapWrap" role="button" tabindex="0" aria-label="Область входного снимка">
+          <img id="cropMapImg" src="demo_presets/krasnodar_rgb.png" alt="Выбранный спутниковый снимок">
+          <div class="crop-reticle" id="cropBox" aria-hidden="true" hidden></div>
+        </div>
+        <div class="preview-caption" id="cropCoordsLbl">Краснодар · р. Кубань · 320×320 пкс</div>
+
+        <div class="controls-box">
+          <div class="slider-row">
+            <label for="rfThrSlider">Порог RF: <b id="rfThrLbl" class="tabular">0.75</b></label>
+            <input type="range" id="rfThrSlider" min="0.20" max="0.95" step="0.05" value="0.75">
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="cleanSmallCheck" checked>
+            <span>ГИС-очистка мелкого шума (&lt; 2 000 м²)</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="swirGuardCheck" checked>
+            <span>SWIR-фильтр (отсечь яркий песок и крыши)</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn-primary" id="runBtn">Пересчитать с текущими настройками</button>
+      </aside>
+
+      <section class="result-panel" aria-live="polite">
+        <div class="result-head">
+          <h2>Результат модели</h2>
+          <div class="result-actions">
+            <span class="infer-status" id="inferStatus">Загрузка данных...</span>
+            <a id="downloadMaskBtn" class="download-btn" href="demo_presets/krasnodar_rgb.png" download="water_mask_rf.png" hidden>Скачать маску (.png)</a>
+          </div>
+        </div>
+
+        <div class="result-trio">
+          <figure class="result-card">
+            <div class="result-img-wrap">
+              <img id="inferRgbImg" class="zoomable" src="demo_presets/krasnodar_rgb.png" alt="Исходный снимок RGB" data-zoom-title="Исходный снимок (RGB)" data-caption="Натуральные цвета Sentinel-2 (B04, B03, B02)">
+            </div>
+            <figcaption>Исходный снимок (RGB)</figcaption>
+          </figure>
+          <figure class="result-card">
+            <div class="result-img-wrap">
+              <img id="inferNdwiImg" class="zoomable" src="demo_presets/krasnodar_rgb.png" alt="Порог NDWI > 0" data-zoom-title="Базовый порог NDWI > 0" data-caption="Оранжевым отмечены пиксели с NDWI > 0">
+            </div>
+            <figcaption>Порог NDWI &gt; 0 (оранжевый)</figcaption>
+          </figure>
+          <figure class="result-card">
+            <div class="result-img-wrap">
+              <img id="inferRfImg" class="zoomable" src="demo_presets/krasnodar_rgb.png" alt="Модель Random Forest" data-zoom-title="Модель Random Forest (120 деревьев)" data-caption="Бирюзовым отмечена вода, выделенная обученной моделью">
+            </div>
+            <figcaption>Random Forest (бирюзовый)</figcaption>
+          </figure>
+        </div>
+
+        <div class="metrics-strip" id="inferMetrics"></div>
+        <p class="result-note" id="inferNote">Выберите локацию сверху или настройте параметры фильтрации слева.</p>
+
+        <div class="samples-foot">
+          <span>6-канальные GeoTIFF для локального/Docker теста:</span>
+          <div class="sample-links">
+            <a href="samples/krasnodar_kuban_320x320.tif" download="krasnodar_kuban_320x320.tif">Краснодар (.tif)</a>
+            <a href="samples/volgograd_volga_320x320.tif" download="volgograd_volga_320x320.tif">Волгоград (.tif)</a>
+            <a href="samples/azov_delta_320x320.tif" download="azov_delta_320x320.tif">Азов (.tif)</a>
+            <a href="samples/zone4_promzona_256x256.tif" download="zone4_promzona_256x256.tif">Ростов Zone_4 (.tif)</a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="zoom-modal" id="zoomModal" aria-labelledby="zoomTitle">
+    <div class="zoom-head">
+      <h3 id="zoomTitle">Просмотр результата</h3>
+      <button type="button" class="btn-ghost" id="closeZoomBtn">Закрыть</button>
+    </div>
+    <figure>
+      <img id="zoomImg" src="demo_presets/krasnodar_rgb.png" alt="Увеличенная маска воды">
+      <figcaption id="zoomCap"></figcaption>
+    </figure>
+  </dialog>
+
+  <script src="lite.js?v=2"></script>
+</body>
+</html>

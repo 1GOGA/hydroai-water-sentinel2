@@ -1,0 +1,164 @@
+{
+  "project_name": "Выделение открытой воды (Тема 1)",
+  "region_name": "Ростов-на-Дону (р. Дон, Гребной канал, Северное вдхр., Ростовское море)",
+  "scene_id": "S2B_37TEN_20250901_1_L2A",
+  "crs": "EPSG:32637",
+  "config": {
+    "project_name": "Выделение открытой воды (Тема 1)",
+    "region_name": "Ростов-на-Дону (р. Дон, Гребной канал, Северное вдхр., Ростовское море)",
+    "scene_id": "S2B_37TEN_20250901_1_L2A",
+    "stac_url": "https://earth-search.aws.element84.com/v1/search",
+    "worldcover_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E039_Map.tif",
+    "bbox_wgs84": [
+      39.66,
+      47.185,
+      39.84,
+      47.305
+    ],
+    "crs": "EPSG:32637",
+    "pixel_size_m": 10,
+    "ndwi_baseline_threshold": 0.0,
+    "min_component_area_m2": 2000.0,
+    "random_seed": 42
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "gdal": "3.13.3",
+    "geopandas": "1.2.0",
+    "shapely": "2.2.0",
+    "scikit_learn": "1.9.1"
+  },
+  "files_sha256": {
+    "data/s2_bands.tif": "2a116d2af180d1288eb489154050a13f005808233c32fca008623272a3563c7c",
+    "data/s2_scl.tif": "fe726161d6486c0fb19a76a18c8648bd9a4e7d9e8ee6185e740a7e5fa49141ec",
+    "data/ref_water.tif": "7d886b2445e13c7282dcfb45cae206eb99afb176fcda35ee0b9c1f76abb4c5df",
+    "data/zones.gpkg": "c9fc8bcd0b00b337a62e9ce1903212a5e6e2f520a9309ce798c4c4bf48c14948",
+    "outputs/model_rf.joblib": "2f8476c678874d5c4c04be64b8b9a3cfd4f5ff2ebe883665ef0329628acbc43c",
+    "outputs/mask_ndwi.tif": "27bf265dbd51a47a7df57f0803f94ac84c313f517c24fbcd1bc919b76553849e",
+    "outputs/mask_ml.tif": "ba6ae1e6d8b4e69b2404a79278dd34d2d96c5fb3a3b4b5be185f77c0926c0ab9",
+    "outputs/water_ml_clean.gpkg": "f52b7ba1b9825cd831224c6923357b928d838b3fcbfa91846490ca337220a2d2",
+    "outputs/areas_by_zone.csv": "8f0eff2bbf2e9bd1e553f97d802db79fa2a01f4d3044f9103d38b4a59d2fdcd7"
+  },
+  "vectorization_summary": {
+    "ml_rf": {
+      "raw_polygons": 987,
+      "clean_polygons": 89,
+      "removed_polygons": 898,
+      "removed_area_m2": 246200.0
+    },
+    "ndwi_zero": {
+      "raw_polygons": 3153,
+      "clean_polygons": 190,
+      "removed_polygons": 2963,
+      "removed_area_m2": 955800.0
+    },
+    "reference": {
+      "raw_polygons": 239,
+      "clean_polygons": 65,
+      "removed_polygons": 174,
+      "removed_area_m2": 70400.0
+    }
+  },
+  "metrics_control_test": {
+    "pixels": 927424,
+    "ndwi_zero": {
+      "iou": 0.690053,
+      "f1": 0.816605,
+      "precision": 0.80383,
+      "recall": 0.829792,
+      "tp": 39284,
+      "fp": 9587,
+      "fn": 8058,
+      "tn": 870495,
+      "ref_water_px": 47342,
+      "pred_water_px": 48871
+    },
+    "ndwi_tuned": {
+      "iou": 0.751126,
+      "f1": 0.857878,
+      "precision": 0.955336,
+      "recall": 0.778463,
+      "tp": 36854,
+      "fp": 1723,
+      "fn": 10488,
+      "tn": 878359,
+      "ref_water_px": 47342,
+      "pred_water_px": 38577
+    },
+    "rf_model": {
+      "iou": 0.842322,
+      "f1": 0.914414,
+      "precision": 0.867587,
+      "recall": 0.966584,
+      "tp": 45760,
+      "fp": 6984,
+      "fn": 1582,
+      "tn": 873098,
+      "ref_water_px": 47342,
+      "pred_water_px": 52744
+    }
+  },
+  "areas_by_zone": [
+    {
+      "zone_id": 1,
+      "zone_name": "Zone_1_SW_Don",
+      "label_ru": "ЮЗ: река Дон (запад)",
+      "split": "train",
+      "ref_raster_m2": 4981000.0,
+      "ref_clean_m2": 4959100.0,
+      "ref_clean_ha": 495.91,
+      "ndwi_raster_m2": 4819100.0,
+      "ndwi_clean_m2": 4533600.0,
+      "ndwi_clean_ha": 453.36,
+      "ml_raster_m2": 5089000.0,
+      "ml_clean_m2": 5004000.0,
+      "ml_clean_ha": 500.4
+    },
+    {
+      "zone_id": 2,
+      "zone_name": "Zone_2_SE_Grebnoy_Zeleny",
+      "label_ru": "ЮВ: Гребной канал и Зелёный о-в",
+      "split": "control_test",
+      "ref_raster_m2": 4611600.0,
+      "ref_clean_m2": 4590800.0,
+      "ref_clean_ha": 459.08,
+      "ndwi_raster_m2": 4170200.0,
+      "ndwi_clean_m2": 4026400.0,
+      "ndwi_clean_ha": 402.64,
+      "ml_raster_m2": 5048600.0,
+      "ml_clean_m2": 5001100.0,
+      "ml_clean_ha": 500.11
+    },
+    {
+      "zone_id": 3,
+      "zone_name": "Zone_3_NW_Severny",
+      "label_ru": "СЗ: Северное вдхр. и Темерник",
+      "split": "train",
+      "ref_raster_m2": 509100.0,
+      "ref_clean_m2": 488400.0,
+      "ref_clean_ha": 48.84,
+      "ndwi_raster_m2": 548400.0,
+      "ndwi_clean_m2": 325000.0,
+      "ndwi_clean_ha": 32.5,
+      "ml_raster_m2": 636100.0,
+      "ml_clean_m2": 581000.0,
+      "ml_clean_ha": 58.1
+    },
+    {
+      "zone_id": 4,
+      "zone_name": "Zone_4_NE_Rostovskoe_More",
+      "label_ru": "СВ: Ростовское море",
+      "split": "control_test",
+      "ref_raster_m2": 122600.0,
+      "ref_clean_m2": 115600.0,
+      "ref_clean_ha": 11.56,
+      "ndwi_raster_m2": 716900.0,
+      "ndwi_clean_m2": 413800.0,
+      "ndwi_clean_ha": 41.38,
+      "ml_raster_m2": 225800.0,
+      "ml_clean_m2": 167200.0,
+      "ml_clean_ha": 16.72
+    }
+  ]
+}

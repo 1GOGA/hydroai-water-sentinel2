@@ -1,0 +1,382 @@
+{
+  "scene_id": "S2B_37TEN_20250901_1_L2A",
+  "ndwi_baseline_threshold": 0.0,
+  "ndwi_tuned_threshold": 0.1,
+  "train_samples": {
+    "total": 90000,
+    "water": 30000,
+    "non_water": 60000
+  },
+  "feature_importances": {
+    "swir16": 0.242965,
+    "swir22": 0.235044,
+    "nir": 0.120515,
+    "NDWI": 0.110303,
+    "NIR_mean3": 0.071563,
+    "NDWI_mean3": 0.056523,
+    "MNDWI_mean3": 0.049631,
+    "MNDWI": 0.042948,
+    "NDVI": 0.028718,
+    "red": 0.023721,
+    "blue": 0.00717,
+    "green": 0.005521,
+    "NDBI": 0.005377
+  },
+  "splits": {
+    "control_test": {
+      "pixels": 927424,
+      "ndwi_zero": {
+        "iou": 0.690053,
+        "f1": 0.816605,
+        "precision": 0.80383,
+        "recall": 0.829792,
+        "tp": 39284,
+        "fp": 9587,
+        "fn": 8058,
+        "tn": 870495,
+        "ref_water_px": 47342,
+        "pred_water_px": 48871
+      },
+      "ndwi_tuned": {
+        "iou": 0.751126,
+        "f1": 0.857878,
+        "precision": 0.955336,
+        "recall": 0.778463,
+        "tp": 36854,
+        "fp": 1723,
+        "fn": 10488,
+        "tn": 878359,
+        "ref_water_px": 47342,
+        "pred_water_px": 38577
+      },
+      "rf_model": {
+        "iou": 0.842322,
+        "f1": 0.914414,
+        "precision": 0.867587,
+        "recall": 0.966584,
+        "tp": 45760,
+        "fp": 6984,
+        "fn": 1582,
+        "tn": 873098,
+        "ref_water_px": 47342,
+        "pred_water_px": 52744
+      }
+    },
+    "train": {
+      "pixels": 927424,
+      "ndwi_zero": {
+        "iou": 0.707841,
+        "f1": 0.828931,
+        "precision": 0.838398,
+        "recall": 0.819675,
+        "tp": 45001,
+        "fp": 8674,
+        "fn": 9900,
+        "tn": 863849,
+        "ref_water_px": 54901,
+        "pred_water_px": 53675
+      },
+      "ndwi_tuned": {
+        "iou": 0.757289,
+        "f1": 0.861883,
+        "precision": 0.962691,
+        "recall": 0.780186,
+        "tp": 42833,
+        "fp": 1660,
+        "fn": 12068,
+        "tn": 870863,
+        "ref_water_px": 54901,
+        "pred_water_px": 44493
+      },
+      "rf_model": {
+        "iou": 0.853538,
+        "f1": 0.920982,
+        "precision": 0.90208,
+        "recall": 0.940693,
+        "tp": 51645,
+        "fp": 5606,
+        "fn": 3256,
+        "tn": 866917,
+        "ref_water_px": 54901,
+        "pred_water_px": 57251
+      }
+    },
+    "full_scene": {
+      "pixels": 1854848,
+      "ndwi_zero": {
+        "iou": 0.699437,
+        "f1": 0.82314,
+        "precision": 0.821924,
+        "recall": 0.82436,
+        "tp": 84285,
+        "fp": 18261,
+        "fn": 17958,
+        "tn": 1734344,
+        "ref_water_px": 102243,
+        "pred_water_px": 102546
+      },
+      "ndwi_tuned": {
+        "iou": 0.754426,
+        "f1": 0.860026,
+        "precision": 0.959275,
+        "recall": 0.779388,
+        "tp": 79687,
+        "fp": 3383,
+        "fn": 22556,
+        "tn": 1749222,
+        "ref_water_px": 102243,
+        "pred_water_px": 83070
+      },
+      "rf_model": {
+        "iou": 0.848232,
+        "f1": 0.917885,
+        "precision": 0.88554,
+        "recall": 0.952681,
+        "tp": 97405,
+        "fp": 12590,
+        "fn": 4838,
+        "tn": 1740015,
+        "ref_water_px": 102243,
+        "pred_water_px": 109995
+      }
+    }
+  },
+  "control_zones": {
+    "Zone_2_SE_Grebnoy_Zeleny": {
+      "pixels": 463712,
+      "ndwi_zero": {
+        "iou": 0.792826,
+        "f1": 0.884443,
+        "precision": 0.93125,
+        "recall": 0.842116,
+        "tp": 38835,
+        "fp": 2867,
+        "fn": 7281,
+        "tn": 414729,
+        "ref_water_px": 46116,
+        "pred_water_px": 41702
+      },
+      "ndwi_tuned": {
+        "iou": 0.777929,
+        "f1": 0.875096,
+        "precision": 0.97886,
+        "recall": 0.791222,
+        "tp": 36488,
+        "fp": 788,
+        "fn": 9628,
+        "tn": 416808,
+        "ref_water_px": 46116,
+        "pred_water_px": 37276
+      },
+      "rf_model": {
+        "iou": 0.86192,
+        "f1": 0.92584,
+        "precision": 0.88577,
+        "recall": 0.969707,
+        "tp": 44719,
+        "fp": 5767,
+        "fn": 1397,
+        "tn": 411829,
+        "ref_water_px": 46116,
+        "pred_water_px": 50486
+      }
+    },
+    "Zone_4_NE_Rostovskoe_More": {
+      "pixels": 463712,
+      "ndwi_zero": {
+        "iou": 0.056506,
+        "f1": 0.106968,
+        "precision": 0.062631,
+        "recall": 0.366232,
+        "tp": 449,
+        "fp": 6720,
+        "fn": 777,
+        "tn": 455766,
+        "ref_water_px": 1226,
+        "pred_water_px": 7169
+      },
+      "ndwi_tuned": {
+        "iou": 0.169366,
+        "f1": 0.289672,
+        "precision": 0.281322,
+        "recall": 0.298532,
+        "tp": 366,
+        "fp": 935,
+        "fn": 860,
+        "tn": 461551,
+        "ref_water_px": 1226,
+        "pred_water_px": 1301
+      },
+      "rf_model": {
+        "iou": 0.426115,
+        "f1": 0.597589,
+        "precision": 0.461027,
+        "recall": 0.849103,
+        "tp": 1041,
+        "fp": 1217,
+        "fn": 185,
+        "tn": 461269,
+        "ref_water_px": 1226,
+        "pred_water_px": 2258
+      }
+    }
+  },
+  "all_zones": {
+    "Zone_1_SW_Don": {
+      "pixels": 463712,
+      "ndwi_zero": {
+        "iou": 0.789711,
+        "f1": 0.882501,
+        "precision": 0.897325,
+        "recall": 0.868159,
+        "tp": 43243,
+        "fp": 4948,
+        "fn": 6567,
+        "tn": 408954,
+        "ref_water_px": 49810,
+        "pred_water_px": 48191
+      },
+      "ndwi_tuned": {
+        "iou": 0.822113,
+        "f1": 0.902373,
+        "precision": 0.970579,
+        "recall": 0.843124,
+        "tp": 41996,
+        "fp": 1273,
+        "fn": 7814,
+        "tn": 412629,
+        "ref_water_px": 49810,
+        "pred_water_px": 43269
+      },
+      "rf_model": {
+        "iou": 0.874186,
+        "f1": 0.93287,
+        "precision": 0.922971,
+        "recall": 0.942983,
+        "tp": 46970,
+        "fp": 3920,
+        "fn": 2840,
+        "tn": 409982,
+        "ref_water_px": 49810,
+        "pred_water_px": 50890
+      }
+    },
+    "Zone_2_SE_Grebnoy_Zeleny": {
+      "pixels": 463712,
+      "ndwi_zero": {
+        "iou": 0.792826,
+        "f1": 0.884443,
+        "precision": 0.93125,
+        "recall": 0.842116,
+        "tp": 38835,
+        "fp": 2867,
+        "fn": 7281,
+        "tn": 414729,
+        "ref_water_px": 46116,
+        "pred_water_px": 41702
+      },
+      "ndwi_tuned": {
+        "iou": 0.777929,
+        "f1": 0.875096,
+        "precision": 0.97886,
+        "recall": 0.791222,
+        "tp": 36488,
+        "fp": 788,
+        "fn": 9628,
+        "tn": 416808,
+        "ref_water_px": 46116,
+        "pred_water_px": 37276
+      },
+      "rf_model": {
+        "iou": 0.86192,
+        "f1": 0.92584,
+        "precision": 0.88577,
+        "recall": 0.969707,
+        "tp": 44719,
+        "fp": 5767,
+        "fn": 1397,
+        "tn": 411829,
+        "ref_water_px": 46116,
+        "pred_water_px": 50486
+      }
+    },
+    "Zone_3_NW_Severny": {
+      "pixels": 463712,
+      "ndwi_zero": {
+        "iou": 0.199388,
+        "f1": 0.332482,
+        "precision": 0.320569,
+        "recall": 0.345315,
+        "tp": 1758,
+        "fp": 3726,
+        "fn": 3333,
+        "tn": 454895,
+        "ref_water_px": 5091,
+        "pred_water_px": 5484
+      },
+      "ndwi_tuned": {
+        "iou": 0.152793,
+        "f1": 0.265083,
+        "precision": 0.683824,
+        "recall": 0.164408,
+        "tp": 837,
+        "fp": 387,
+        "fn": 4254,
+        "tn": 458234,
+        "ref_water_px": 5091,
+        "pred_water_px": 1224
+      },
+      "rf_model": {
+        "iou": 0.689833,
+        "f1": 0.816451,
+        "precision": 0.734947,
+        "recall": 0.918287,
+        "tp": 4675,
+        "fp": 1686,
+        "fn": 416,
+        "tn": 456935,
+        "ref_water_px": 5091,
+        "pred_water_px": 6361
+      }
+    },
+    "Zone_4_NE_Rostovskoe_More": {
+      "pixels": 463712,
+      "ndwi_zero": {
+        "iou": 0.056506,
+        "f1": 0.106968,
+        "precision": 0.062631,
+        "recall": 0.366232,
+        "tp": 449,
+        "fp": 6720,
+        "fn": 777,
+        "tn": 455766,
+        "ref_water_px": 1226,
+        "pred_water_px": 7169
+      },
+      "ndwi_tuned": {
+        "iou": 0.169366,
+        "f1": 0.289672,
+        "precision": 0.281322,
+        "recall": 0.298532,
+        "tp": 366,
+        "fp": 935,
+        "fn": 860,
+        "tn": 461551,
+        "ref_water_px": 1226,
+        "pred_water_px": 1301
+      },
+      "rf_model": {
+        "iou": 0.426115,
+        "f1": 0.597589,
+        "precision": 0.461027,
+        "recall": 0.849103,
+        "tp": 1041,
+        "fp": 1217,
+        "fn": 185,
+        "tn": 461269,
+        "ref_water_px": 1226,
+        "pred_water_px": 2258
+      }
+    }
+  }
+}

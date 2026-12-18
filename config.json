@@ -1,0 +1,13 @@
+{
+  "project_name": "Выделение открытой воды (Тема 1)",
+  "region_name": "Ростов-на-Дону (р. Дон, Гребной канал, Северное вдхр., Ростовское море)",
+  "scene_id": "S2B_37TEN_20250901_1_L2A",
+  "stac_url": "https://earth-search.aws.element84.com/v1/search",
+  "worldcover_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E039_Map.tif",
+  "bbox_wgs84": [39.66, 47.185, 39.84, 47.305],
+  "crs": "EPSG:32637",
+  "pixel_size_m": 10,
+  "ndwi_baseline_threshold": 0.0,
+  "min_component_area_m2": 2000.0,
+  "random_seed": 42
+}

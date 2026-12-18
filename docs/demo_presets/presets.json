@@ -1,0 +1,98 @@
+[
+  {
+    "id": "krasnodar",
+    "title": "Краснодар · р. Кубань",
+    "subtitle": "Излучина р. Кубань, озёра и городская застройка (модель обучена на Ростове)",
+    "scene_id": "S2C_37TDK_20250906_0_L2A",
+    "date": "2025-09-06",
+    "crs": "EPSG:32637",
+    "width": 320,
+    "height": 320,
+    "has_ref": false,
+    "crop": null,
+    "trees": 120,
+    "sample_file": "krasnodar_kuban_320x320.tif"
+  },
+  {
+    "id": "volgograd",
+    "title": "Волгоград · р. Волга",
+    "subtitle": "Набережная Волги и пляж на другом берегу (другая проекция UTM 38N)",
+    "scene_id": "S2B_38UMU_20250829_0_L2A",
+    "date": "2025-08-29",
+    "crs": "EPSG:32638",
+    "width": 320,
+    "height": 320,
+    "has_ref": false,
+    "crop": null,
+    "trees": 120,
+    "sample_file": "volgograd_volga_320x320.tif"
+  },
+  {
+    "id": "azov",
+    "title": "Азов · дельта Дона",
+    "subtitle": "г. Азов, порт и рукава дельты Дона (западная часть сцены)",
+    "scene_id": "S2B_37TEN_20250901_1_L2A",
+    "date": "2025-09-01",
+    "crs": "EPSG:32637",
+    "width": 320,
+    "height": 320,
+    "has_ref": false,
+    "crop": null,
+    "trees": 120,
+    "sample_file": "azov_delta_320x320.tif"
+  },
+  {
+    "id": "rostov_zone4",
+    "title": "Ростов · Промзона (Zone_4)",
+    "subtitle": "Северо-восток Ростова: Ростовское море и крыши промзоны",
+    "scene_id": "S2B_37TEN_20250901_1_L2A",
+    "date": "2025-09-01",
+    "crs": "EPSG:32637",
+    "width": 256,
+    "height": 256,
+    "has_ref": true,
+    "crop": {
+      "x": 960,
+      "y": 150,
+      "size": 256
+    },
+    "trees": 120,
+    "sample_file": "zone4_promzona_256x256.tif"
+  },
+  {
+    "id": "rostov_zone2",
+    "title": "Ростов · Гребной канал (Zone_2)",
+    "subtitle": "Юго-восток Ростова: Гребной канал и Зелёный остров",
+    "scene_id": "S2B_37TEN_20250901_1_L2A",
+    "date": "2025-09-01",
+    "crs": "EPSG:32637",
+    "width": 256,
+    "height": 256,
+    "has_ref": true,
+    "crop": {
+      "x": 800,
+      "y": 823,
+      "size": 256
+    },
+    "trees": 120,
+    "sample_file": "zone2_grebnoy_256x256.tif"
+  },
+  {
+    "id": "rostov_zone3",
+    "title": "Ростов · Северное вдхр. (Zone_3)",
+    "subtitle": "Северо-запад Ростова: Северное водохранилище и ручей Темерник",
+    "scene_id": "S2B_37TEN_20250901_1_L2A",
+    "date": "2025-09-01",
+    "crs": "EPSG:32637",
+    "width": 256,
+    "height": 256,
+    "has_ref": true,
+    "crop": {
+      "x": 160,
+      "y": 160,
+      "size": 256
+    },
+    "trees": 120,
+    "sample_file": "zone3_severny_256x256.tif"
+  }
+]
